@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Los Gigantes</title>
+<meta name="description" content="Los Gigantes: one website where construction teams track orders, deliveries, crews and customer updates. Prototype with a live demo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;600&family=Cairo:wght@400;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#FFFCEB,#121212);--ink:light-dark(#111111,#FFFCEB);--soft:light-dark(#4d4d4d,#c9c6b8);--card:light-dark(#EDEDED,#1f1f1f);--line:light-dark(#dedbcc,#2e2e2e);--acc:#FFE98A;--dark:#111111;--warn:light-dark(#b3261e,#ff8a80);--ok:light-dark(#1d6b35,#8fd6a0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+[dir=rtl] body,[dir=rtl] h1,[dir=rtl] h2,[dir=rtl] h3,[dir=rtl] button,[dir=rtl] input,[dir=rtl] select{font-family:Cairo,Tahoma,sans-serif}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.08;margin:0}
+h1{font-size:clamp(34px,6vw,56px);font-weight:800}
+h2{font-size:clamp(28px,4vw,42px);font-weight:800}
+h3{font-size:19px;font-weight:600}
+p{margin:0}
+a{color:inherit}
+button,input,select{font:inherit;font-size:16px}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #6b5a00;outline-offset:2px}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 20px;border-radius:999px;border:2px solid var(--dark);background:var(--dark);color:#FFFCEB;font-weight:600;text-decoration:none}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.yl{background:var(--acc);color:var(--dark);border-color:var(--acc)}
+.btn.sm{min-height:44px;padding:8px 14px;font-size:15px}
+.logo{display:inline-grid;place-items:center;background:#FFFCEB;border-radius:12px;padding:4px 6px}
+.logo svg{display:block;width:44px;height:34px}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-inline:max(5vw,16px)}
+.nav .wrap{display:flex;align-items:center;gap:14px;min-height:68px;flex-wrap:wrap;padding-block:8px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 20px Archivo,sans-serif;margin-inline-end:auto}
+.links{display:flex;gap:18px}
+.links a{text-decoration:none;font-weight:600;padding:10px 2px}
+.lang{display:flex;border:2px solid var(--ink);border-radius:999px;overflow:hidden}
+.lang button{border:0;background:transparent;color:var(--ink);min-height:40px;min-width:46px;padding:0 10px;font-weight:600}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+@media(max-width:820px){.links{display:none}}
+@media(max-width:480px){.nav .btn{display:none}}
+
+/* hero */
+.hero{background:var(--acc);color:var(--dark)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,64px);align-items:center}
+.hero p.lead{font-size:clamp(17px,2vw,20px);margin-top:18px;max-width:34em}
+.tag{font-weight:600;margin-top:14px;font-size:18px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.hero .btn.alt{color:var(--dark);border-color:var(--dark)}
+.small{font-size:14px;color:inherit;opacity:.8;margin-top:14px}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* phone */
+.phone{justify-self:center;width:min(330px,100%);background:#111;border-radius:42px;padding:12px;box-shadow:0 30px 60px -20px rgba(0,0,0,.45),inset 0 0 0 2px #333}
+.screen{background:#FFFCEB;color:#111;border-radius:32px;padding:20px 16px 22px;min-height:520px;display:flex;flex-direction:column;gap:12px}
+.notch{width:90px;height:22px;background:#111;border-radius:0 0 14px 14px;margin:-20px auto 4px}
+.screen .hd{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-family:Archivo,sans-serif;font-size:20px}
+[dir=rtl] .screen .hd{font-family:Cairo,sans-serif}
+.mini{background:#EDEDED;border-radius:16px;padding:14px}
+.mini b{display:block}
+.bar{height:10px;border-radius:9px;background:#d6d3c4;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:#111;border-radius:9px}
+.alert{display:flex;gap:10px;align-items:flex-start;background:#111;color:#FFFCEB;border-radius:14px;padding:12px;font-size:14px}
+.dot{flex:none;width:10px;height:10px;border-radius:50%;background:var(--acc);margin-top:6px}
+.screen .btn{margin-top:auto;background:#FFE98A;color:#111;border-color:#111}
+
+/* sections */
+.kicker{font-weight:600;color:var(--soft);margin-bottom:10px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.story{background:var(--dark);color:#FFFCEB;border-radius:24px;padding:clamp(22px,3vw,36px)}
+.story h3{color:var(--acc);font-size:24px;margin-bottom:12px}
+.story .small{opacity:.7}
+.pains{display:grid;gap:14px;margin-top:22px}
+.pain{display:flex;gap:14px;align-items:flex-start}
+.ic{flex:none;width:46px;height:46px;border-radius:50%;background:var(--acc);color:var(--dark);display:grid;place-items:center;font:800 18px Archivo,sans-serif}
+.ic svg{width:22px;height:22px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:32px;counter-reset:s}
+.step{border-top:4px solid var(--ink);padding-top:16px}
+.step .ic{background:var(--ink);color:var(--bg);margin-bottom:12px}
+.step p{color:var(--soft);margin-top:6px}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.steps{grid-template-columns:minmax(0,1fr)}}
+.gray{background:var(--card)}
+.feats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:32px}
+.feat{background:var(--bg);border-radius:20px;padding:22px;display:flex;gap:16px}
+.feat p{color:var(--soft);margin-top:4px}
+.feat .ic{background:var(--dark);color:var(--acc)}
+@media(max-width:700px){.feats{grid-template-columns:minmax(0,1fr)}}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
+.plan{border:2px solid var(--ink);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:8px}
+.plan .price{font:800 26px Archivo,sans-serif}
+[dir=rtl] .plan .price{font-family:Cairo,sans-serif}
+.plan p{color:var(--soft)}
+.plan.pro{background:var(--dark);color:#FFFCEB;border-color:var(--dark)}
+.plan.pro p{color:#d8d5c6}.plan.pro .price{color:var(--acc)}
+@media(max-width:800px){.plans{grid-template-columns:minmax(0,1fr)}}
+.road{display:grid;gap:12px;margin-top:28px}
+.road div{border-radius:16px;padding:16px 20px;font-weight:600;font-size:18px}
+.road div:nth-child(1){width:min(100%,620px);background:var(--dark);color:var(--acc)}
+.road div:nth-child(2){width:min(100%,820px);background:#5a5a5a;color:#fff}
+.road div:nth-child(3){width:100%;background:var(--card)}
+.pilot{background:var(--dark);color:#FFFCEB}
+.pilot h2{color:var(--acc)}
+.pilot .two p{font-size:18px}
+.offer{display:grid;gap:12px;margin-top:4px}
+.offer div{display:flex;gap:12px;align-items:center;background:#1f1f1f;border-radius:14px;padding:14px 16px}
+.offer .ic{width:38px;height:38px;font-size:16px}
+footer{padding-inline:max(5vw,16px);padding-block:32px;border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+footer .wrap{display:grid;gap:8px}
+
+/* app */
+#app{min-height:100vh}
+.atop{background:var(--dark);color:#FFFCEB;padding-inline:max(4vw,16px)}
+.atop .wrap{display:flex;align-items:center;gap:12px;min-height:64px;flex-wrap:wrap;padding-block:8px}
+.atop a{color:#FFFCEB;font-weight:600;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.atop .co{font-weight:800;margin-inline-end:auto;font-family:Archivo,sans-serif}
+[dir=rtl] .atop .co{font-family:Cairo,sans-serif}
+.atop .lang{border-color:#FFFCEB}.atop .lang button{color:#FFFCEB}.atop .lang button[aria-pressed=true]{background:#FFFCEB;color:#111}
+.atop .btn.sm{background:transparent;border-color:#FFFCEB;color:#FFFCEB}
+.note{background:var(--acc);color:var(--dark);padding:10px max(4vw,16px);font-size:15px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:14px max(4vw,16px);border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:4}
+.tabs a{flex:none;text-decoration:none;font-weight:600;min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border-radius:999px;border:2px solid var(--ink)}
+.tabs a[aria-current=page]{background:var(--ink);color:var(--bg)}
+.view{padding:24px max(4vw,16px) 64px}
+.view .wrap{display:grid;gap:22px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.kpi{background:var(--card);border-radius:18px;padding:16px}
+.kpi b{display:block;font:800 34px Archivo,sans-serif;line-height:1.1}
+.kpi.hot{background:var(--dark);color:#FFFCEB}.kpi.hot b{color:var(--acc)}
+@media(max-width:700px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.projs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:900px){.projs{grid-template-columns:minmax(0,1fr)}}
+.proj{background:var(--card);border-radius:20px;padding:18px;display:grid;gap:8px}
+.proj .meta{color:var(--soft);font-size:15px}
+.proj .row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.proj .bar{background:light-dark(#d6d3c4,#333)}.proj .bar i{background:var(--ink)}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:600;background:var(--card);border:1px solid var(--line)}
+.pill.late{background:var(--warn);color:var(--bg);border-color:var(--warn)}
+.pill.ok{background:transparent;color:var(--ok);border-color:var(--ok)}
+.pill.way{background:var(--acc);color:var(--dark);border-color:var(--acc)}
+.list{display:grid;gap:10px}
+.item{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--card);border-radius:16px;padding:14px 16px}
+.item.warn{border-inline-start:6px solid var(--warn)}
+.item .t{display:grid;gap:2px}
+.item .t span{color:var(--soft);font-size:14px}
+.item .acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn.line{background:transparent;color:var(--ink);border-color:var(--ink)}
+.empty{background:var(--card);border-radius:16px;padding:18px;color:var(--soft)}
+details.add{background:var(--card);border-radius:16px;padding:6px 16px}
+details.add summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:10px;align-items:end;padding:6px 0 14px}
+.form label{display:grid;gap:4px;font-size:14px;font-weight:600}
+.form input,.form select,.sel{min-height:46px;border:2px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--bg);color:var(--ink)}
+@media(max-width:900px){.form{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:480px){.form{grid-template-columns:minmax(0,1fr)}}
+.bar2{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+@media(max-width:900px){.days{grid-template-columns:minmax(0,1fr)}}
+.day{background:var(--card);border-radius:18px;padding:14px;display:grid;gap:10px;align-content:start}
+.day h3{font-size:16px}
+.bk{background:var(--bg);border-radius:12px;padding:10px 12px;display:grid;gap:6px;font-size:15px}
+.bk span{color:var(--soft);font-size:14px}
+.bk.clash{outline:3px solid var(--warn)}
+.bk .w{color:var(--warn);font-weight:600;font-size:14px}
+.msg{background:var(--card);border-radius:18px;padding:20px;font-size:17px;white-space:pre-wrap;border-inline-start:6px solid var(--acc)}
+.hint{color:var(--soft);font-size:14px}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .4s ease}}
+</style>
+</head>
+<body>
+<header class="nav" id="topnav">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="logo"><svg viewBox="37.9 132.6 732.2 565.8" aria-hidden="true"><path fill="#162802" fill-rule="evenodd" d="M65.5 635.0 L66.5 647.5 L70.0 656.5 L75.0 664.0 L84.5 672.5 L91.0 675.5 L101.0 677.5 L113.0 677.0 L125.5 674.5 L145.5 667.5 L177.5 651.5 L207.5 633.5 L250.5 605.5 L278.5 588.5 L314.5 569.5 L338.5 559.5 L360.0 552.5 L382.5 547.5 L406.5 544.5 L442.0 544.5 L460.5 547.5 L481.0 553.5 L505.0 564.5 L524.5 576.5 L542.0 589.5 L561.0 605.5 L598.5 639.5 L619.5 656.0 L640.0 668.0 L648.5 671.5 L659.5 674.5 L672.5 676.5 L692.5 675.5 L706.0 671.5 L719.5 663.5 L729.0 653.5 L734.0 645.5 L737.5 637.5 L741.5 621.5 L742.0 605.5 L740.5 594.0 L737.5 582.0 L728.5 558.5 L616.5 321.5 L606.5 302.5 L594.5 284.0 L583.5 272.0 L575.0 266.5 L567.0 264.0 L556.5 264.0 L551.5 265.0 L540.5 270.0 L531.5 278.5 L509.0 310.0 L500.0 319.0 L494.0 322.5 L488.0 324.0 L483.0 323.5 L479.5 322.0 L470.0 312.0 L461.5 295.0 L428.5 202.5 L417.5 177.5 L409.5 165.5 L402.0 158.5 L395.0 155.0 L385.5 154.0 L375.0 157.0 L368.5 161.0 L361.5 167.0 L349.0 181.5 L334.0 202.5 L99.0 563.0 L74.0 606.5 L68.0 621.5 Z M612.0 509.5 L612.0 517.5 L611.0 521.0 L608.0 525.5 L597.5 531.0 L583.5 531.0 L576.5 529.0 L565.5 524.0 L540.0 508.0 L503.5 487.0 L476.0 476.0 L455.0 471.0 L439.0 469.0 L417.5 468.5 L397.5 470.0 L382.0 473.0 L368.5 477.0 L342.5 489.0 L308.5 511.0 L233.5 564.0 L217.0 574.0 L205.0 580.0 L193.0 584.0 L181.0 584.0 L177.0 582.0 L172.5 577.5 L170.0 570.0 L171.5 560.0 L174.5 552.5 L186.5 530.5 L241.5 447.0 L297.5 358.5 L317.5 328.5 L332.5 308.5 L346.5 293.5 L355.0 287.0 L360.0 284.5 L364.5 283.5 L374.0 284.5 L380.0 287.0 L387.0 293.5 L389.0 296.5 L394.0 310.0 L400.0 346.5 L406.0 365.0 L413.0 378.5 L418.5 386.0 L426.0 393.5 L433.0 398.5 L447.5 404.5 L456.5 406.0 L464.0 406.0 L481.5 402.5 L492.0 398.5 L508.5 390.5 L526.0 384.5 L535.5 384.5 L541.0 386.5 L548.0 391.5 L556.0 400.5 L564.0 412.5 L595.0 468.5 L608.0 495.5 Z"/></svg></span>Los Gigantes</a>
+    <nav class="links"><a href="#features" data-i="nav_feat">Features</a><a href="#plans" data-i="nav_plans">Plans</a><a href="#pilot" data-i="nav_pilot">Pilot</a></nav>
+    <div class="lang" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="ar">عربي</button><button data-l="es">ES</button></div>
+    <a class="btn sm" href="#demo" data-i="nav_demo">Try the demo</a>
+  </div>
+</header>
+
+<main id="site">
+  <section class="band hero" id="top">
+    <div class="wrap">
+      <div>
+        <h1 data-i="hero_h">Every construction project, organized.</h1>
+        <p class="lead" data-i="hero_p">Los Gigantes is one website where your team tracks orders, deliveries, crews and customer updates, from the first order to handover.</p>
+        <p class="tag" data-i="tag">Build big. Stay organized.</p>
+        <div class="cta"><a class="btn" href="#demo" data-i="cta1">Open the live demo</a><a class="btn alt" href="#pilot" data-i="cta2">Join the pilot</a></div>
+        <p class="small" data-i="hero_n">Starting with pool builders in Egypt.</p>
+      </div>
+      <div class="phone" aria-hidden="true">
+        <div class="screen">
+          <div class="notch"></div>
+          <div class="hd"><span data-i="ph_today">Today</span><span class="logo"><svg viewBox="37.9 132.6 732.2 565.8" aria-hidden="true"><path fill="#162802" fill-rule="evenodd" d="M65.5 635.0 L66.5 647.5 L70.0 656.5 L75.0 664.0 L84.5 672.5 L91.0 675.5 L101.0 677.5 L113.0 677.0 L125.5 674.5 L145.5 667.5 L177.5 651.5 L207.5 633.5 L250.5 605.5 L278.5 588.5 L314.5 569.5 L338.5 559.5 L360.0 552.5 L382.5 547.5 L406.5 544.5 L442.0 544.5 L460.5 547.5 L481.0 553.5 L505.0 564.5 L524.5 576.5 L542.0 589.5 L561.0 605.5 L598.5 639.5 L619.5 656.0 L640.0 668.0 L648.5 671.5 L659.5 674.5 L672.5 676.5 L692.5 675.5 L706.0 671.5 L719.5 663.5 L729.0 653.5 L734.0 645.5 L737.5 637.5 L741.5 621.5 L742.0 605.5 L740.5 594.0 L737.5 582.0 L728.5 558.5 L616.5 321.5 L606.5 302.5 L594.5 284.0 L583.5 272.0 L575.0 266.5 L567.0 264.0 L556.5 264.0 L551.5 265.0 L540.5 270.0 L531.5 278.5 L509.0 310.0 L500.0 319.0 L494.0 322.5 L488.0 324.0 L483.0 323.5 L479.5 322.0 L470.0 312.0 L461.5 295.0 L428.5 202.5 L417.5 177.5 L409.5 165.5 L402.0 158.5 L395.0 155.0 L385.5 154.0 L375.0 157.0 L368.5 161.0 L361.5 167.0 L349.0 181.5 L334.0 202.5 L99.0 563.0 L74.0 606.5 L68.0 621.5 Z M612.0 509.5 L612.0 517.5 L611.0 521.0 L608.0 525.5 L597.5 531.0 L583.5 531.0 L576.5 529.0 L565.5 524.0 L540.0 508.0 L503.5 487.0 L476.0 476.0 L455.0 471.0 L439.0 469.0 L417.5 468.5 L397.5 470.0 L382.0 473.0 L368.5 477.0 L342.5 489.0 L308.5 511.0 L233.5 564.0 L217.0 574.0 L205.0 580.0 L193.0 584.0 L181.0 584.0 L177.0 582.0 L172.5 577.5 L170.0 570.0 L171.5 560.0 L174.5 552.5 L186.5 530.5 L241.5 447.0 L297.5 358.5 L317.5 328.5 L332.5 308.5 L346.5 293.5 L355.0 287.0 L360.0 284.5 L364.5 283.5 L374.0 284.5 L380.0 287.0 L387.0 293.5 L389.0 296.5 L394.0 310.0 L400.0 346.5 L406.0 365.0 L413.0 378.5 L418.5 386.0 L426.0 393.5 L433.0 398.5 L447.5 404.5 L456.5 406.0 L464.0 406.0 L481.5 402.5 L492.0 398.5 L508.5 390.5 L526.0 384.5 L535.5 384.5 L541.0 386.5 L548.0 391.5 L556.0 400.5 L564.0 412.5 L595.0 468.5 L608.0 495.5 Z"/></svg></span></div>
+          <div class="mini"><b data-pn="p1">Villa pool, New Cairo</b><span data-i="ph_stage">Tiling stage · 70% done</span><div class="bar"><i style="width:70%"></i></div></div>
+          <div class="alert"><span class="dot"></span><span data-i="ph_a1">Mosaic tiles are 2 days late</span></div>
+          <div class="alert"><span class="dot"></span><span data-i="ph_a2">Electrician is booked on 2 sites tomorrow</span></div>
+          <div class="mini"><b data-i="ph_next">Next delivery</b><span data-i="ph_nextd">Pool lights · tomorrow</span></div>
+          <a class="btn" href="#demo-updates" tabindex="-1" data-i="ph_btn">Send customer update</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="problem">
+    <div class="wrap two">
+      <div>
+        <p class="kicker" data-i="pr_k">The problem</p>
+        <h2 data-i="pr_h">Projects slip when updates live in WhatsApp and notebooks</h2>
+        <div class="pains" id="pains"></div>
+      </div>
+      <div class="story">
+        <h3 data-i="st_h">Meet Ahmed</h3>
+        <p data-i="st_p">He builds pools in Egypt and runs three sites at once. His office tracks orders, crews and deliveries in WhatsApp chats and a notebook, so something always slips: a late delivery leaves the crew waiting, or a customer waits days for an update.</p>
+        <p class="small" data-i="st_n">Ahmed is an example customer.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="how">
+    <div class="wrap">
+      <p class="kicker" data-i="hw_k">How it works</p>
+      <h2 data-i="hw_h">Four steps from scattered chats to one clear view</h2>
+      <div class="steps" id="steps"></div>
+    </div>
+  </section>
+
+  <section class="band gray" id="features">
+    <div class="wrap">
+      <p class="kicker" data-i="ft_k">Features</p>
+      <h2 data-i="ft_h">Everything a pool build needs, in one place</h2>
+      <div class="feats" id="feats"></div>
+      <p class="small" style="margin-top:20px" data-i="ft_n">We provide the platform. Your own team does the work, and Los Gigantes keeps it organized.</p>
+    </div>
+  </section>
+
+  <section class="band" id="plans">
+    <div class="wrap">
+      <p class="kicker" data-i="pl_k">Plans</p>
+      <h2 data-i="pl_h">One simple monthly subscription per company</h2>
+      <div class="plans" id="plansl"></div>
+      <p class="small" style="margin-top:16px" data-i="pl_n">Prices will be set after testing with contractors.</p>
+      <h3 style="margin-top:48px;font-size:24px" data-i="rm_h">Where we start, and where we grow</h3>
+      <div class="road"><div data-i="r1">Start: pool construction in Egypt</div><div data-i="r2">Next: all construction in Egypt</div><div data-i="r3">Later: beyond Egypt</div></div>
+    </div>
+  </section>
+
+  <section class="band pilot" id="pilot">
+    <div class="wrap two">
+      <div>
+        <h2 data-i="pi_h">Join our 8-week pilot</h2>
+        <p style="margin-top:16px" data-i="pi_p">We're looking for 3 to 5 pool contractors to test Los Gigantes and help us set the right price and features.</p>
+        <p style="margin-top:16px;color:var(--acc);font-weight:600" data-i="pi_c">Interested? Talk to our team after the pitch.</p>
+        <div class="cta"><a class="btn yl" href="#demo" data-i="cta1">Open the live demo</a></div>
+      </div>
+      <div class="offer" id="offer"></div>
+    </div>
+  </section>
+</main>
+
+<footer id="foot">
+  <div class="wrap">
+    <strong>Los Gigantes</strong>
+    <span data-i="fo_1">A student project for MGT223 Entrepreneurship in Service Organizations, Alamein International University.</span>
+    <span>Mohamed Safwat · Retaj Hamdy · Seif El Deen Samer · Lara Raafat</span>
+    <span data-i="fo_2">This is a prototype. The demo uses sample data.</span>
+  </div>
+</footer>
+
+<div id="app" hidden>
+  <div class="atop">
+    <div class="wrap">
+      <a href="#top" data-i="d_back">← Back to site</a>
+      <span class="co" data-i="d_co">Ahmed's pool company</span>
+      <div class="lang" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="ar">عربي</button><button data-l="es">ES</button></div>
+      <button class="btn sm" id="reset" data-i="d_reset">Reset demo</button>
+    </div>
+  </div>
+  <p class="note" data-i="d_note">Live demo with sample data. Try it: mark deliveries, add an order, fix a schedule clash, prepare a customer update.</p>
+  <nav class="tabs" id="tabs">
+    <a href="#demo" data-v="dash" data-i="t_dash">Dashboard</a>
+    <a href="#demo-orders" data-v="orders" data-i="t_orders">Orders &amp; deliveries</a>
+    <a href="#demo-schedule" data-v="schedule" data-i="t_sched">Crew schedule</a>
+    <a href="#demo-updates" data-v="updates" data-i="t_upd">Customer updates</a>
+  </nav>
+  <section class="view"><div class="wrap" id="view"></div></section>
+</div>
+
+<script>
+{
+const I = {
+en:{nav_feat:"Features",nav_plans:"Plans",nav_pilot:"Pilot",nav_demo:"Try the demo",
+hero_h:"Every construction project, organized.",hero_p:"Los Gigantes is one website where your team tracks orders, deliveries, crews and customer updates, from the first order to handover.",tag:"Build big. Stay organized.",cta1:"Open the live demo",cta2:"Join the pilot",hero_n:"Starting with pool builders in Egypt.",
+ph_today:"Today",ph_stage:"Tiling stage · 70% done",ph_a1:"Mosaic tiles are 2 days late",ph_a2:"Electrician is booked on 2 sites tomorrow",ph_next:"Next delivery",ph_nextd:"Pool lights · tomorrow",ph_btn:"Send customer update",
+pr_k:"The problem",pr_h:"Projects slip when updates live in WhatsApp and notebooks",st_h:"Meet Ahmed",st_p:"He builds pools in Egypt and runs three sites at once. His office tracks orders, crews and deliveries in WhatsApp chats and a notebook, so something always slips: a late delivery leaves the crew waiting, or a customer waits days for an update.",st_n:"Ahmed is an example customer.",
+pains:[["Scattered updates","Calls, chats and notes, with no single place to check."],["Missed deliveries","Late orders are noticed too late, and crews wait."],["No clear overview","The owner can't see what's done, late or waiting."]],
+hw_k:"How it works",hw_h:"Four steps from scattered chats to one clear view",
+steps:[["Sign up","Create an account and add your active projects."],["Add contacts","Suppliers, subcontractors and customers for each project."],["Log updates","Your team logs updates, and reminders flag what to follow up."],["See the dashboard","Every project's status in one view."]],
+ft_k:"Features",ft_h:"Everything a pool build needs, in one place",ft_n:"We provide the platform. Your own team does the work, and Los Gigantes keeps it organized.",
+feats:[["Orders & deliveries","Log every order and delivery date, with reminders for late items."],["Crew schedule","One shared calendar that flags clashes before they happen."],["Project dashboard","See what's done, late or waiting on a decision."],["Customer updates","Ready-made progress messages for your customers."]],
+pl_k:"Plans",pl_h:"One simple monthly subscription per company",pl_n:"Prices will be set after testing with contractors.",
+plans:[["Free trial","Free","14 days with every feature, no commitment."],["Basic","Monthly fee","Up to 3 active projects and 2 users."],["Pro","Monthly fee","Unlimited projects, more users and reports."]],
+rm_h:"Where we start, and where we grow",r1:"Start: pool construction in Egypt",r2:"Next: all construction in Egypt",r3:"Later: beyond Egypt",
+pi_h:"Join our 8-week pilot",pi_p:"We're looking for 3 to 5 pool contractors to test Los Gigantes and help us set the right price and features.",pi_c:"Interested? Talk to our team after the pitch.",
+offer:["Free access during the pilot","A discount after the pilot","Features shaped around your work"],
+fo_1:"A student project for MGT223 Entrepreneurship in Service Organizations, Alamein International University.",fo_2:"This is a prototype. The demo uses sample data.",
+d_back:"← Back to site",d_co:"Ahmed's pool company",d_reset:"Reset demo",d_note:"Live demo with sample data. Try it: mark deliveries, add an order, fix a schedule clash, prepare a customer update.",
+t_dash:"Dashboard",t_orders:"Orders & deliveries",t_sched:"Crew schedule",t_upd:"Customer updates",
+k_proj:"Active projects",k_late:"Late items",k_week:"Deliveries this week",k_clash:"Schedule clashes",
+stage:"Stage",done:"done",prog:"Log progress +10%",ready:"Ready for handover",lateN:n=>n+" late",attn:"Needs attention",allgood:"Nothing late and no clashes. Nice work.",projects:"Projects",
+st_ordered:"Ordered",st_onway:"On the way",st_delivered:"Delivered",st_late:"Late",markd:"Mark delivered",undo:"Undo",
+add:"Add an order",f_proj:"Project",f_item:"Item",f_sup:"Supplier",f_due:"Delivery date",f_add:"Add order",f_itemph:"e.g. Pool ladder",f_supph:"e.g. Aqua Parts",filt:"Show",all:"All",late:"Late",open:"Open",dlv:"Delivered",none:"No orders here.",
+clashW:w=>w+" is booked on 2 projects this day",move:"Move to next day",schedHint:"Clashes are flagged in red. Move a booking to fix it.",
+upd_pick:"Project",upd_hint:"The message is filled in from the project's stage, progress and next delivery.",copy:"Copy message",copied:"Copied. Paste it into WhatsApp or SMS.",copyFail:"Copy didn't work here. Select the text and copy it.",logsent:"Log as sent",sentlog:"Sent updates",nosent:"No updates logged yet.",logged:"Logged as sent",
+nodel:"no delivery scheduled",
+msg:(c,s,p,n)=>`Hello ${c},\n\nHere is your pool update: we're at the ${s} stage, and the pool is ${p}% done.\nNext delivery: ${n}.\n\nWe'll keep you posted.\nAhmed's team`,
+due:d=>d===0?"Today":d===1?"Tomorrow":d>1?`In ${d} days`:d===-1?"1 day late":`${-d} days late`},
+ar:{nav_feat:"المزايا",nav_plans:"الخطط",nav_pilot:"التجربة",nav_demo:"جرّب العرض",
+hero_h:"كل مشروع إنشاء، منظّم.",hero_p:"Los Gigantes موقع واحد يتابع فيه فريقك الطلبيات والتوريدات وفرق العمل وتحديثات العملاء، من أول طلبية حتى التسليم.",tag:"ابنِ بشكل كبير. وابقَ منظّمًا.",cta1:"افتح العرض التجريبي",cta2:"انضم للتجربة",hero_n:"نبدأ مع شركات إنشاء حمامات السباحة في مصر.",
+ph_today:"اليوم",ph_stage:"مرحلة التبليط · تم إنجاز 70%",ph_a1:"بلاط الموزاييك متأخر يومين",ph_a2:"الكهربائي محجوز في موقعين غدًا",ph_next:"التوريد القادم",ph_nextd:"إضاءة الحمام · غدًا",ph_btn:"أرسل تحديثًا للعميل",
+pr_k:"المشكلة",pr_h:"المشاريع تتأخر عندما تكون التحديثات في واتساب والدفاتر",st_h:"تعرّف على أحمد",st_p:"يبني حمامات سباحة في مصر ويدير ثلاثة مواقع في نفس الوقت. مكتبه يتابع الطلبيات والعمال والتوريدات في محادثات واتساب ودفتر، فدائمًا يفوتهم شيء: توريد متأخر يترك العمال في انتظار، أو عميل ينتظر أيامًا ليعرف الجديد.",st_n:"أحمد عميل افتراضي للتوضيح.",
+pains:[["تحديثات متفرقة","مكالمات ومحادثات وملاحظات، بلا مكان واحد للمراجعة."],["توريدات فائتة","الطلبيات المتأخرة تُكتشف متأخرًا، والعمال ينتظرون."],["لا توجد صورة واضحة","صاحب الشركة لا يرى ما تم وما تأخر وما ينتظر."]],
+hw_k:"كيف يعمل",hw_h:"أربع خطوات من المحادثات المتفرقة إلى صورة واحدة واضحة",
+steps:[["سجّل","أنشئ حسابًا وأضف مشاريعك الحالية."],["أضف جهات الاتصال","الموردون ومقاولو الباطن والعملاء لكل مشروع."],["سجّل التحديثات","فريقك يسجّل التحديثات، والتنبيهات توضّح ما يحتاج متابعة."],["شاهد لوحة التحكم","حالة كل مشروع في شاشة واحدة."]],
+ft_k:"المزايا",ft_h:"كل ما يحتاجه مشروع حمام السباحة في مكان واحد",ft_n:"نحن نوفّر المنصة. فريقك هو من يقوم بالعمل، و Los Gigantes يحافظ على تنظيمه.",
+feats:[["الطلبيات والتوريدات","سجّل كل طلبية وموعد توريد، مع تنبيهات للمتأخر."],["جدول العمال","تقويم مشترك ينبّه للتعارضات قبل حدوثها."],["لوحة المشاريع","اعرف ما تم وما تأخر وما ينتظر قرارًا."],["تحديثات العملاء","رسائل تقدّم جاهزة لعملائك."]],
+pl_k:"الخطط",pl_h:"اشتراك شهري بسيط لكل شركة",pl_n:"سيتم تحديد الأسعار بعد التجربة مع المقاولين.",
+plans:[["تجربة مجانية","مجانًا","14 يومًا بكل المزايا، بدون التزام."],["الأساسية","اشتراك شهري","حتى 3 مشاريع نشطة ومستخدمَين."],["الاحترافية","اشتراك شهري","مشاريع غير محدودة، مستخدمون أكثر وتقارير."]],
+rm_h:"من أين نبدأ وإلى أين ننمو",r1:"البداية: إنشاء حمامات السباحة في مصر",r2:"بعد ذلك: كل أعمال الإنشاء في مصر",r3:"لاحقًا: خارج مصر",
+pi_h:"انضم لتجربتنا لمدة 8 أسابيع",pi_p:"نبحث عن 3 إلى 5 مقاولي حمامات سباحة لتجربة Los Gigantes ومساعدتنا في تحديد السعر والمزايا المناسبة.",pi_c:"مهتم؟ تحدّث مع فريقنا بعد العرض.",
+offer:["استخدام مجاني خلال التجربة","خصم بعد انتهاء التجربة","مزايا مصممة حسب عملك"],
+fo_1:"مشروع طلابي لمقرر MGT223 ريادة الأعمال في المؤسسات الخدمية، جامعة العلمين الدولية.",fo_2:"هذا نموذج أولي. العرض التجريبي يستخدم بيانات افتراضية.",
+d_back:"→ العودة للموقع",d_co:"شركة أحمد لحمامات السباحة",d_reset:"إعادة ضبط العرض",d_note:"عرض تجريبي ببيانات افتراضية. جرّب: أكّد التوريدات، أضف طلبية، حل تعارضًا في الجدول، جهّز تحديثًا للعميل.",
+t_dash:"لوحة التحكم",t_orders:"الطلبيات والتوريدات",t_sched:"جدول العمال",t_upd:"تحديثات العملاء",
+k_proj:"مشاريع نشطة",k_late:"عناصر متأخرة",k_week:"توريدات هذا الأسبوع",k_clash:"تعارضات الجدول",
+stage:"المرحلة",done:"منجز",prog:"سجّل تقدّم +10%",ready:"جاهز للتسليم",lateN:n=>n+" متأخر",attn:"يحتاج متابعة",allgood:"لا شيء متأخر ولا توجد تعارضات. عمل رائع.",projects:"المشاريع",
+st_ordered:"تم الطلب",st_onway:"في الطريق",st_delivered:"تم التوريد",st_late:"متأخر",markd:"تأكيد التوريد",undo:"تراجع",
+add:"إضافة طلبية",f_proj:"المشروع",f_item:"الصنف",f_sup:"المورد",f_due:"موعد التوريد",f_add:"أضف الطلبية",f_itemph:"مثال: سلم حمام",f_supph:"مثال: أكوا بارتس",filt:"عرض",all:"الكل",late:"المتأخر",open:"المفتوح",dlv:"تم توريده",none:"لا توجد طلبيات هنا.",
+clashW:w=>w+" محجوز في مشروعين في هذا اليوم",move:"نقل لليوم التالي",schedHint:"التعارضات باللون الأحمر. انقل الحجز لحلّها.",
+upd_pick:"المشروع",upd_hint:"الرسالة تُملأ تلقائيًا من مرحلة المشروع ونسبة الإنجاز والتوريد القادم.",copy:"نسخ الرسالة",copied:"تم النسخ. الصقها في واتساب أو رسالة نصية.",copyFail:"النسخ لم يعمل هنا. حدّد النص وانسخه.",logsent:"تسجيل كمُرسل",sentlog:"التحديثات المرسلة",nosent:"لم يتم تسجيل تحديثات بعد.",logged:"تم التسجيل",
+nodel:"لا يوجد توريد مجدول",
+msg:(c,s,p,n)=>`مرحبًا ${c}،\n\nهذا تحديث حمام السباحة الخاص بك: نحن الآن في مرحلة ${s}، وتم إنجاز ${p}% من الحمام.\nالتوريد القادم: ${n}.\n\nسنوافيك بالجديد.\nفريق أحمد`,
+due:d=>d===0?"اليوم":d===1?"غدًا":d===2?"بعد يومين":d>2?`بعد ${d} أيام`:d===-1?"متأخر يومًا":d===-2?"متأخر يومين":`متأخر ${-d} أيام`},
+es:{nav_feat:"Funciones",nav_plans:"Planes",nav_pilot:"Piloto",nav_demo:"Prueba la demo",
+hero_h:"Cada obra, organizada.",hero_p:"Los Gigantes es un solo sitio web donde tu equipo sigue pedidos, entregas, cuadrillas y avisos a clientes, desde el primer pedido hasta la entrega final.",tag:"Construye en grande. Mantente organizado.",cta1:"Abrir la demo",cta2:"Únete al piloto",hero_n:"Empezamos con constructores de piscinas en Egipto.",
+ph_today:"Hoy",ph_stage:"Fase de alicatado · 70% hecho",ph_a1:"El mosaico lleva 2 días de retraso",ph_a2:"El electricista está en 2 obras mañana",ph_next:"Próxima entrega",ph_nextd:"Luces de piscina · mañana",ph_btn:"Enviar aviso al cliente",
+pr_k:"El problema",pr_h:"Las obras se retrasan cuando todo vive en WhatsApp y libretas",st_h:"Conoce a Ahmed",st_p:"Construye piscinas en Egipto y lleva tres obras a la vez. Su oficina sigue pedidos, cuadrillas y entregas en chats de WhatsApp y una libreta, así que siempre se escapa algo: una entrega tardía deja a la cuadrilla esperando, o un cliente espera días un aviso.",st_n:"Ahmed es un cliente de ejemplo.",
+pains:[["Avisos dispersos","Llamadas, chats y notas, sin un solo lugar donde mirar."],["Entregas perdidas","Los pedidos tardíos se notan tarde y la cuadrilla espera."],["Sin visión clara","El dueño no ve qué está hecho, atrasado o pendiente."]],
+hw_k:"Cómo funciona",hw_h:"Cuatro pasos de chats dispersos a una vista clara",
+steps:[["Regístrate","Crea una cuenta y añade tus obras activas."],["Añade contactos","Proveedores, subcontratistas y clientes de cada obra."],["Registra avances","Tu equipo registra avances y los recordatorios marcan qué seguir."],["Mira el panel","El estado de cada obra en una sola vista."]],
+ft_k:"Funciones",ft_h:"Todo lo que necesita una piscina, en un solo lugar",ft_n:"Nosotros damos la plataforma. Tu equipo hace el trabajo y Los Gigantes lo mantiene organizado.",
+feats:[["Pedidos y entregas","Registra cada pedido y fecha de entrega, con avisos de retrasos."],["Agenda de cuadrillas","Un calendario compartido que avisa de choques antes de que pasen."],["Panel de obras","Ve qué está hecho, atrasado o pendiente de decisión."],["Avisos a clientes","Mensajes de avance listos para tus clientes."]],
+pl_k:"Planes",pl_h:"Una suscripción mensual simple por empresa",pl_n:"Los precios se fijarán tras probar con contratistas.",
+plans:[["Prueba gratis","Gratis","14 días con todas las funciones, sin compromiso."],["Básico","Cuota mensual","Hasta 3 obras activas y 2 usuarios."],["Pro","Cuota mensual","Obras ilimitadas, más usuarios e informes."]],
+rm_h:"Dónde empezamos y hacia dónde crecemos",r1:"Inicio: construcción de piscinas en Egipto",r2:"Después: toda la construcción en Egipto",r3:"Más adelante: fuera de Egipto",
+pi_h:"Únete a nuestro piloto de 8 semanas",pi_p:"Buscamos de 3 a 5 constructores de piscinas para probar Los Gigantes y ayudarnos a fijar el precio y las funciones adecuadas.",pi_c:"¿Te interesa? Habla con nuestro equipo después de la presentación.",
+offer:["Acceso gratis durante el piloto","Un descuento después del piloto","Funciones pensadas para tu trabajo"],
+fo_1:"Proyecto estudiantil de MGT223 Emprendimiento en Organizaciones de Servicios, Universidad Internacional de Alamein.",fo_2:"Esto es un prototipo. La demo usa datos de ejemplo.",
+d_back:"← Volver al sitio",d_co:"La empresa de piscinas de Ahmed",d_reset:"Reiniciar demo",d_note:"Demo con datos de ejemplo. Prueba: marca entregas, añade un pedido, resuelve un choque de agenda, prepara un aviso al cliente.",
+t_dash:"Panel",t_orders:"Pedidos y entregas",t_sched:"Agenda de cuadrillas",t_upd:"Avisos a clientes",
+k_proj:"Obras activas",k_late:"Elementos atrasados",k_week:"Entregas esta semana",k_clash:"Choques de agenda",
+stage:"Fase",done:"hecho",prog:"Registrar avance +10%",ready:"Lista para entregar",lateN:n=>n+" atrasado"+(n>1?"s":""),attn:"Requiere atención",allgood:"Nada atrasado y sin choques. Buen trabajo.",projects:"Obras",
+st_ordered:"Pedido",st_onway:"En camino",st_delivered:"Entregado",st_late:"Atrasado",markd:"Marcar entregado",undo:"Deshacer",
+add:"Añadir un pedido",f_proj:"Obra",f_item:"Artículo",f_sup:"Proveedor",f_due:"Fecha de entrega",f_add:"Añadir pedido",f_itemph:"p. ej. Escalera de piscina",f_supph:"p. ej. Aqua Parts",filt:"Mostrar",all:"Todos",late:"Atrasados",open:"Abiertos",dlv:"Entregados",none:"No hay pedidos aquí.",
+clashW:w=>w+" está en 2 obras este día",move:"Mover al día siguiente",schedHint:"Los choques se marcan en rojo. Mueve una reserva para resolverlo.",
+upd_pick:"Obra",upd_hint:"El mensaje se rellena con la fase, el avance y la próxima entrega de la obra.",copy:"Copiar mensaje",copied:"Copiado. Pégalo en WhatsApp o SMS.",copyFail:"No se pudo copiar aquí. Selecciona el texto y cópialo.",logsent:"Registrar como enviado",sentlog:"Avisos enviados",nosent:"Aún no hay avisos registrados.",logged:"Registrado",
+nodel:"sin entregas programadas",
+msg:(c,s,p,n)=>`Hola ${c}:\n\nNovedades de tu piscina: estamos en la fase de ${s} y la piscina está hecha al ${p}%.\nPróxima entrega: ${n}.\n\nTe seguiremos informando.\nEl equipo de Ahmed`,
+due:d=>d===0?"Hoy":d===1?"Mañana":d>1?`En ${d} días`:d===-1?"1 día tarde":`${-d} días tarde`}
+};
+const LOC = {en:"en-GB",ar:"ar-EG",es:"es-ES"};
+const ICONS = {
+ chat:'<path d="M4 5h16v10H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+ truck:'<path d="M2 7h11v9H2zM13 10h4l3 3v3h-7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6" cy="17" r="2" fill="currentColor"/><circle cx="16" cy="17" r="2" fill="currentColor"/>',
+ eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 20 20 4" stroke="currentColor" stroke-width="2"/>',
+ box:'<path d="M3 7l9-4 9 4v10l-9 4-9-4z M3 7l9 4 9-4 M12 11v10" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+ cal:'<rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2"/>',
+ gauge:'<path d="M3 17a9 9 0 0 1 18 0" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 17l4-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>',
+ send:'<path d="M3 11 21 3l-8 18-2-8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+ check:'<path d="M5 12l5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>'
+};
+const svg = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[k]}</svg>`;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* dates (local) */
+const today = () => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); };
+const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const parse = s => { const [y,m,d] = s.split("-").map(Number); return new Date(y, m-1, d); };
+const plus = n => { const d = today(); d.setDate(d.getDate()+n); return iso(d); };
+const diff = s => Math.round((parse(s) - today()) / 864e5);
+
+/* sample data */
+const P = {
+ p1:{name:{en:"Villa pool, New Cairo",ar:"حمام فيلا، القاهرة الجديدة",es:"Piscina de villa, Nuevo Cairo"},client:{en:"Mr. Karim",ar:"أ. كريم",es:"Sr. Karim"},stage:{en:"tiling",ar:"التبليط",es:"alicatado"}},
+ p2:{name:{en:"Family pool, 6th of October",ar:"حمام عائلي، 6 أكتوبر",es:"Piscina familiar, 6 de Octubre"},client:{en:"Mrs. Mona",ar:"أ. منى",es:"Sra. Mona"},stage:{en:"excavation",ar:"الحفر",es:"excavación"}},
+ p3:{name:{en:"Chalet pool, North Coast",ar:"حمام شاليه، الساحل الشمالي",es:"Piscina de chalet, Costa Norte"},client:{en:"Mr. Hany",ar:"أ. هاني",es:"Sr. Hany"},stage:{en:"plumbing",ar:"السباكة",es:"fontanería"}}
+};
+const ITEMS = {
+ tiles:{en:"Mosaic tiles, 40 m²",ar:"بلاط موزاييك، 40 م²",es:"Mosaico, 40 m²"},
+ lights:{en:"Pool lights (6)",ar:"إضاءة حمام (6)",es:"Luces de piscina (6)"},
+ rebar:{en:"Rebar, 3 tons",ar:"حديد تسليح، 3 طن",es:"Varilla, 3 toneladas"},
+ pump:{en:"Pump and filter set",ar:"طقم مضخة وفلتر",es:"Bomba y filtro"},
+ pipes:{en:"PVC pipes",ar:"مواسير PVC",es:"Tubos de PVC"},
+ wp:{en:"Waterproofing",ar:"مواد عزل",es:"Impermeabilizante"}
+};
+const WHO = {
+ tile:{en:"Tiling crew",ar:"فريق التبليط",es:"Cuadrilla de alicatado"},
+ sameh:{en:"Electrician Sameh",ar:"الكهربائي سامح",es:"Electricista Sameh"},
+ exc:{en:"Excavator team",ar:"فريق الحفار",es:"Equipo de excavadora"},
+ plumb:{en:"Plumbing crew",ar:"فريق السباكة",es:"Cuadrilla de fontanería"},
+ conc:{en:"Concrete pour team",ar:"فريق صب الخرسانة",es:"Equipo de hormigonado"}
+};
+const seed = () => ({
+ pct:{p1:70,p2:25,p3:45},
+ orders:[
+  {id:"o1",p:"p1",k:"tiles",sup:"Delta Tiles",due:plus(-2),st:"onway"},
+  {id:"o2",p:"p1",k:"lights",sup:"Bright Pool Supply",due:plus(1),st:"ordered"},
+  {id:"o3",p:"p2",k:"rebar",sup:"Cairo Steel",due:plus(0),st:"onway"},
+  {id:"o4",p:"p3",k:"pump",sup:"Aqua Parts",due:plus(-1),st:"ordered"},
+  {id:"o5",p:"p3",k:"pipes",sup:"Aqua Parts",due:plus(-4),st:"delivered"},
+  {id:"o6",p:"p2",k:"wp",sup:"Shield Chem",due:plus(5),st:"ordered"}
+ ],
+ books:[
+  {id:"b1",w:"tile",p:"p1",d:plus(0)},{id:"b2",w:"exc",p:"p2",d:plus(0)},
+  {id:"b3",w:"sameh",p:"p1",d:plus(1)},{id:"b4",w:"sameh",p:"p3",d:plus(1)},
+  {id:"b5",w:"plumb",p:"p3",d:plus(2)},{id:"b6",w:"conc",p:"p2",d:plus(3)}
+ ],
+ sent:[], filter:"all", upd:"p1", n:7
+});
+
+let L = "en", S, view = "dash", copyNote = "";
+const t = k => I[L][k] ?? I.en[k];
+const tx = o => o[L] ?? o.en;
+const itemName = o => o.k ? tx(ITEMS[o.k]) : o.item;
+const isLate = o => o.st !== "delivered" && diff(o.due) < 0;
+const status = o => isLate(o) ? "late" : o.st;
+const save = () => { try { localStorage.setItem("lg-demo-v1", JSON.stringify(S)); localStorage.setItem("lg-lang", L); } catch (e) {} };
+const clashes = () => {
+ const m = {};
+ S.books.forEach(b => { const key = b.w + "|" + b.d; (m[key] = m[key] || []).push(b.id); });
+ return Object.values(m).filter(a => a.length > 1);
+};
+const clashIds = () => new Set(clashes().flat());
+
+/* static landing lists */
+function renderLanding() {
+ const pi = ["chat","truck","eye"];
+ $("pains").innerHTML = t("pains").map((p,i) => `<div class="pain"><span class="ic">${svg(pi[i])}</span><div><h3>${p[0]}</h3><p>${p[1]}</p></div></div>`).join("");
+ $("steps").innerHTML = t("steps").map((s,i) => `<div class="step"><span class="ic">${i+1}</span><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join("");
+ const fi = ["box","cal","gauge","send"];
+ $("feats").innerHTML = t("feats").map((f,i) => `<div class="feat"><span class="ic">${svg(fi[i])}</span><div><h3>${f[0]}</h3><p>${f[1]}</p></div></div>`).join("");
+ $("plansl").innerHTML = t("plans").map((p,i) => `<div class="plan${i===2?" pro":""}"><h3>${p[0]}</h3><span class="price">${p[1]}</span><p>${p[2]}</p></div>`).join("");
+ $("offer").innerHTML = t("offer").map(o => `<div><span class="ic">${svg("check")}</span><span>${o}</span></div>`).join("");
+}
+
+/* demo views */
+const pill = o => { const s = status(o); return `<span class="pill ${s==="late"?"late":s==="delivered"?"ok":s==="onway"?"way":""}">${t("st_"+s)}</span>`; };
+const dayName = s => parse(s).toLocaleDateString(LOC[L], {weekday:"short", day:"numeric", month:"short"});
+const dueText = o => o.st === "delivered" ? dayName(o.due) : `${I[L].due(diff(o.due))} · ${dayName(o.due)}`;
+const orderRow = (o, compact) => `<div class="item${isLate(o)?" warn":""}"><div class="t"><b>${esc(itemName(o))}</b><span>${compact ? "" : esc(tx(P[o.p].name)) + " · "}${esc(o.sup)} · ${dueText(o)}</span></div><div class="acts">${pill(o)}${o.st==="delivered" ? `<button class="btn sm line" data-undo="${o.id}">${t("undo")}</button>` : `<button class="btn sm" data-dl="${o.id}">${t("markd")}</button>`}</div></div>`;
+
+function vDash() {
+ const late = S.orders.filter(isLate), cl = clashes();
+ const week = S.orders.filter(o => o.st !== "delivered" && diff(o.due) >= 0 && diff(o.due) <= 6).length;
+ const k = [["k_proj",3,0],["k_late",late.length,late.length>0],["k_week",week,0],["k_clash",cl.length,cl.length>0]];
+ const proj = Object.keys(P).map(id => {
+  const pc = S.pct[id], nl = S.orders.filter(o => o.p === id && isLate(o)).length;
+  return `<div class="proj"><div class="row"><h3>${esc(tx(P[id].name))}</h3>${nl ? `<span class="pill late">${I[L].lateN(nl)}</span>` : ""}</div><span class="meta">${esc(tx(P[id].client))} · ${t("stage")}: ${esc(tx(P[id].stage))}</span><div class="row"><b>${pc}% ${t("done")}</b></div><div class="bar"><i style="width:${pc}%"></i></div>${pc >= 100 ? `<span class="pill ok">${t("ready")}</span>` : `<button class="btn sm line" data-prog="${id}">${t("prog")}</button>`}</div>`;
+ }).join("");
+ const attn = late.map(o => orderRow(o)).concat(cl.map(ids => { const b = S.books.find(x => x.id === ids[1]); return `<div class="item warn"><div class="t"><b>${I[L].clashW(esc(tx(WHO[b.w])))}</b><span>${dayName(b.d)}</span></div><div class="acts"><button class="btn sm" data-move="${b.id}">${t("move")}</button></div></div>`; }));
+ return `<div class="kpis">${k.map(x => `<div class="kpi${x[2]?" hot":""}"><b>${x[1]}</b>${t(x[0])}</div>`).join("")}</div>
+ <h2 style="font-size:24px">${t("attn")}</h2><div class="list">${attn.length ? attn.join("") : `<p class="empty">${t("allgood")}</p>`}</div>
+ <h2 style="font-size:24px">${t("projects")}</h2><div class="projs">${proj}</div>`;
+}
+
+function vOrders() {
+ const f = S.filter, fs = [["all","all"],["late","late"],["open","open"],["dlv","delivered"]];
+ const list = S.orders.filter(o => f==="all" || (f==="late" && isLate(o)) || (f==="open" && o.st!=="delivered") || (f==="delivered" && o.st==="delivered")).sort((a,b) => a.due < b.due ? -1 : 1);
+ const opts = Object.keys(P).map(id => `<option value="${id}">${esc(tx(P[id].name))}</option>`).join("");
+ return `<details class="add"><summary>+ ${t("add")}</summary><form class="form" id="addf">
+  <label>${t("f_proj")}<select id="fp">${opts}</select></label>
+  <label>${t("f_item")}<input id="fi" required placeholder="${t("f_itemph")}"></label>
+  <label>${t("f_sup")}<input id="fs" required placeholder="${t("f_supph")}"></label>
+  <label>${t("f_due")}<input id="fd" type="date" required value="${plus(3)}"></label>
+  <button class="btn">${t("f_add")}</button></form></details>
+ <div class="bar2"><span class="hint">${t("filt")}:</span>${fs.map(x => `<button class="btn sm ${f===x[1]?"":"line"}" data-f="${x[1]}" aria-pressed="${f===x[1]}">${t(x[0])}</button>`).join("")}</div>
+ <div class="list">${list.length ? list.map(o => orderRow(o)).join("") : `<p class="empty">${t("none")}</p>`}</div>`;
+}
+
+function vSched() {
+ const cid = clashIds(), days = [0,1,2,3,4].map(plus);
+ return `<p class="hint">${t("schedHint")}</p><div class="days">${days.map(d => `<div class="day"><h3>${dayName(d)}</h3>${S.books.filter(b => b.d === d).map(b => `<div class="bk${cid.has(b.id)?" clash":""}"><b>${esc(tx(WHO[b.w]))}</b><span>${esc(tx(P[b.p].name))}</span>${cid.has(b.id) ? `<span class="w">${I[L].clashW(esc(tx(WHO[b.w])))}</span><button class="btn sm" data-move="${b.id}">${t("move")}</button>` : ""}</div>`).join("") || `<span class="hint">—</span>`}</div>`).join("")}</div>`;
+}
+
+function message(id) {
+ const next = S.orders.filter(o => o.p === id && o.st !== "delivered").sort((a,b) => a.due < b.due ? -1 : 1)[0];
+ const n = next ? `${itemName(next)}, ${dayName(next.due)}` : t("nodel");
+ return I[L].msg(tx(P[id].client), tx(P[id].stage), S.pct[id], n);
+}
+function vUpd() {
+ const id = S.upd;
+ const opts = Object.keys(P).map(p => `<option value="${p}"${p===id?" selected":""}>${esc(tx(P[p].name))}</option>`).join("");
+ const log = S.sent.slice().reverse().map(s => `<div class="item"><div class="t"><b>${esc(tx(P[s.p].name))}</b><span>${new Date(s.at).toLocaleString(LOC[L], {weekday:"short", hour:"2-digit", minute:"2-digit"})}</span></div><span class="pill ok">${t("logged")}</span></div>`).join("");
+ return `<label class="bar2" style="font-weight:600">${t("upd_pick")} <select class="sel" id="up">${opts}</select></label>
+ <p class="hint">${t("upd_hint")}</p>
+ <div class="msg" id="msgbox">${esc(message(id))}</div>
+ <div class="bar2"><button class="btn" id="copy">${t("copy")}</button><button class="btn line" id="logs">${t("logsent")}</button><span class="hint" role="status">${copyNote}</span></div>
+ <h2 style="font-size:24px">${t("sentlog")}</h2><div class="list">${log || `<p class="empty">${t("nosent")}</p>`}</div>`;
+}
+
+function renderApp() {
+ $("view").innerHTML = view === "orders" ? vOrders() : view === "schedule" ? vSched() : view === "updates" ? vUpd() : vDash();
+ document.querySelectorAll("#tabs a").forEach(a => a.dataset.v === view ? a.setAttribute("aria-current","page") : a.removeAttribute("aria-current"));
+}
+
+function applyLang() {
+ const h = document.documentElement;
+ h.lang = L; h.dir = L === "ar" ? "rtl" : "ltr";
+ document.querySelectorAll("[data-i]").forEach(e => { const v = t(e.dataset.i); if (typeof v === "string") e.textContent = v; });
+ document.querySelectorAll("[data-pn]").forEach(e => e.textContent = tx(P[e.dataset.pn].name));
+ document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === L));
+ renderLanding(); renderApp(); save();
+}
+
+function route() {
+ const h = location.hash.slice(1);
+ const demo = h === "demo" || h.startsWith("demo-");
+ $("site").hidden = $("foot").hidden = $("topnav").hidden = demo;
+ $("app").hidden = !demo;
+ if (demo) { view = {"demo-orders":"orders","demo-schedule":"schedule","demo-updates":"updates"}[h] || "dash"; copyNote = ""; renderApp(); window.scrollTo(0,0); }
+ else if (h) { const el = document.getElementById(h); el && el.scrollIntoView(); }
+}
+
+/* events */
+document.addEventListener("click", e => {
+ const b = e.target.closest("button,[data-l]"); if (!b) return;
+ const d = b.dataset;
+ if (d.l) { L = d.l; applyLang(); return; }
+ if (d.dl) { S.orders.find(o => o.id === d.dl).st = "delivered"; }
+ else if (d.undo) { S.orders.find(o => o.id === d.undo).st = "onway"; }
+ else if (d.prog) { S.pct[d.prog] = Math.min(100, S.pct[d.prog] + 10); }
+ else if (d.move) { const bk = S.books.find(x => x.id === d.move), nd = parse(bk.d); nd.setDate(nd.getDate()+1); bk.d = iso(nd); }
+ else if (d.f) { S.filter = d.f; }
+ else if (b.id === "reset") { S = seed(); copyNote = ""; }
+ else if (b.id === "copy") {
+  const txt = message(S.upd);
+  Promise.resolve().then(() => navigator.clipboard.writeText(txt)).then(() => { copyNote = t("copied"); renderApp(); }, () => { copyNote = t("copyFail"); renderApp(); });
+  return;
+ }
+ else if (b.id === "logs") { S.sent.push({p:S.upd, at:Date.now()}); copyNote = ""; }
+ else return;
+ save(); renderApp();
+});
+document.addEventListener("change", e => { if (e.target.id === "up") { S.upd = e.target.value; copyNote = ""; save(); renderApp(); } });
+document.addEventListener("submit", e => {
+ if (e.target.id !== "addf") return;
+ e.preventDefault();
+ const item = $("fi").value.trim(), sup = $("fs").value.trim(), due = $("fd").value;
+ if (!item || !sup || !due) return;
+ S.orders.push({id:"o"+(++S.n), p:$("fp").value, item, sup, due, st:"ordered"});
+ S.filter = "all"; save(); renderApp();
+});
+addEventListener("hashchange", route);
+
+function start(data) {
+ let saved = null, sl = null;
+ try { saved = JSON.parse(localStorage.getItem("lg-demo-v1")); sl = localStorage.getItem("lg-lang"); } catch (e) {}
+ S = data.S || (saved && saved.orders ? saved : seed());
+ L = data.L || (I[sl] ? sl : "en");
+ window.claude?.hot?.snapshot?.(() => ({S, L}));
+ applyLang(); route();
+}
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
